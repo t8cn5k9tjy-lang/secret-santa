@@ -102,7 +102,7 @@ var I18N = {
     until: 'До вручения', started: 'Время вручения наступило', days: 'дн.',
     about: 'Об игре', when: 'Когда', where: 'Где', budgetL: 'Бюджет',
     joinTitle: 'Участвовать', nameInGame: 'Имя в игре (так тебя увидит Санта)', wish: 'Что подарить', nogift: 'Что не дарить',
-    join: 'Вступить в игру', joined: 'Ты в игре!', myProfile: 'Моя анкета', leave: 'Выйти из игры', leaveConfirm: 'Точно выйти из игры?',
+    join: 'Вступить в игру', joined: 'Ты в игре!', myProfile: 'Моя анкета',
     invite: 'Пригласить', copy: 'Копировать ссылку', copied: 'Ссылка скопирована', share: 'Отправить друзьям',
     shareText: 'Играем в Тайного Санту! Заходи по ссылке:', noInvite: 'Ссылка появится, когда организатор запустит setup().',
     myRecipient: 'Ты даришь подарок', telegram: 'Telegram', noUsername: 'Ссылка на профиль в сообщении от бота',
@@ -138,7 +138,7 @@ var I18N = {
     until: 'Until the exchange', started: 'Gift time has come', days: 'd',
     about: 'About', when: 'When', where: 'Where', budgetL: 'Budget',
     joinTitle: 'Take part', nameInGame: 'Name in the game (your Santa sees it)', wish: 'Gift ideas', nogift: "Please don't give",
-    join: 'Join the game', joined: "You're in!", myProfile: 'My profile', leave: 'Leave the game', leaveConfirm: 'Leave the game?',
+    join: 'Join the game', joined: "You're in!", myProfile: 'My profile',
     invite: 'Invite', copy: 'Copy link', copied: 'Link copied', share: 'Send to friends',
     shareText: "We're playing Secret Santa! Join here:", noInvite: 'The link appears after the organizer runs setup().',
     myRecipient: "You're giving a gift to", telegram: 'Telegram', noUsername: 'The profile link is in the bot message',
@@ -411,12 +411,6 @@ function profileCard() {
     [field(T('nameInGame'), inp('pName', me.name)), field(T('wish'), area('pWish', me.wish)), field(T('nogift'), area('pNo', me.nogift)),
       h('div', { class: 'split' }, h('button', { class: 'secondary', text: T('cancel'), onclick: function () { editProfile(false); } }), saveBtn)
     ].forEach(function (el) { card.appendChild(el); });
-  }
-  if (state.game.status !== 'drawn') {
-    var leaveBtn = h('button', { class: 'danger', text: T('leave'), onclick: function () {
-      confirmMsg(T('leaveConfirm')).then(function (okk) { if (okk) busy(leaveBtn, api('leave', { code: state.code }).then(goHome)).catch(function () {}); });
-    } });
-    card.appendChild(leaveBtn);
   }
   return card;
 }
