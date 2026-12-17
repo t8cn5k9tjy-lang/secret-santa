@@ -53,21 +53,21 @@ var TEXTS = {
     myId: 'Твой Telegram ID: <code>{id}</code>',
     chooseLang: 'Выбери язык / Choose your language',
     langSet: 'Язык: русский.',
-    hint: 'Всё самое важное — в приложении. Чтобы написать подопечному или Санте с фото, нажми «Ответить» под сообщением или выбери это в приложении.',
+    hint: 'Всё самое важное — в приложении. Чтобы отправить фото тому, кому ты даришь, или тому, кто тебе дарит, нажми «Ответить» под сообщением или выбери это в приложении.',
     notConfigured: 'Приложение ещё не настроено: организатор не указал MINIAPP_URL.',
     newPlayer: '👤 В игру «{title}» вступил(а) {name}. Всего: {count}.',
-    lateJoin: '⚠️ {name} вступил(а) в игру «{title}» после жеребьёвки. Чтобы у него(неё) был подопечный, перемешай пары заново.',
+    lateJoin: '⚠️ {name} вступил(а) в игру «{title}» после жеребьёвки. Чтобы он(а) тоже дарил(а) и получил(а) подарок, перемешай пары заново.',
     playerLeft: '👋 {name} вышел(вышла) из игры «{title}».',
     afterDrawChange: '⚠️ Состав игры «{title}» изменился после жеребьёвки. Перемешай пары заново в приложении.',
     drawPrefix: '🎁 Жеребьёвка в игре «{title}» прошла! Это секрет, никому не говори.\n\n',
-    redrawPrefix: '🔄 Организатор перемешал пары в игре «{title}». Прошлый подопечный больше не актуален.\n\n',
-    target: 'Ты Тайный Санта для: <b>{name}</b>\nTelegram: {tg}\n\n<b>Что подарить:</b> {wish}\n<b>Что не дарить:</b> {nogift}\n\n<b>Бюджет:</b> {budget}\n<b>Когда:</b> {date}\n<b>Где:</b> {place}',
-    wishUpdated: '✏️ Твой подопечный в игре «{title}» обновил анкету.\n\n',
-    fromSanta: '✉️ Сообщение от твоего Тайного Санты (игра «{title}»):',
-    fromRecipient: '✉️ Сообщение от твоего подопечного {name} (игра «{title}»):',
+    redrawPrefix: '🔄 Организатор перемешал пары в игре «{title}». Прошлая пара больше не действует, вот новая.\n\n',
+    target: 'Ты даришь подарок: <b>{name}</b>\nTelegram: {tg}\n\n<b>Что подарить:</b> {wish}\n<b>Что не дарить:</b> {nogift}\n\n<b>Бюджет:</b> {budget}\n<b>Когда:</b> {date}\n<b>Где:</b> {place}',
+    wishUpdated: '✏️ Тот, кому ты даришь в игре «{title}», обновил анкету.\n\n',
+    fromSanta: '✉️ Сообщение от того, кто тебе дарит (игра «{title}»):',
+    fromRecipient: '✉️ Сообщение от того, кому ты даришь: {name} (игра «{title}»):',
     replyBtn: '↩️ Ответить',
-    askToRecipient: 'Напиши сообщение или пришли фото для подопечного, я передам анонимно. Отменить: /cancel',
-    askToSanta: 'Напиши сообщение или пришли фото для своего Санты. Отменить: /cancel',
+    askToRecipient: 'Напиши сообщение или пришли фото для того, кому ты даришь, я передам анонимно. Отменить: /cancel',
+    askToSanta: 'Напиши сообщение или пришли фото для того, кто тебе дарит. Отменить: /cancel',
     relayed: '✅ Передал.',
     moreBtn: '✍️ Написать ещё',
     relayFailed: 'Не получилось доставить: человек, возможно, остановил бота.',
@@ -76,11 +76,11 @@ var TEXTS = {
     cancelBtn: 'Отмена',
     noPair: 'Пары для этой игры сейчас нет. Возможно, организатор перемешивает их заново.',
     broadcast: '📣 Сообщение от организатора (игра «{title}»):\n\n{text}',
-    giftReceived: '🎉 Твой подопечный в игре «{title}» отметил, что получил подарок. Спасибо, Санта!',
-    giftMissingSanta: '❗ Твой подопечный в игре «{title}» пишет, что не получил подарок. Проверь, пожалуйста, и напиши ему через бота.',
-    giftMissingAdmin: '❗ {name} в игре «{title}» не получил(а) подарок. Если вопрос не решится, можно раскрыть ему(ей) Санту в приложении.',
-    revealed: '🎅 Организатор раскрыл твоего Санту в игре «{title}»: <b>{name}</b>\nTelegram: {tg}',
-    revealedSanta: 'Организатор сообщил твоему подопечному в игре «{title}», что его Санта — ты.',
+    giftReceived: '🎉 Тот, кому ты даришь в игре «{title}», отметил, что получил подарок. Спасибо!',
+    giftMissingSanta: '❗ Тот, кому ты даришь в игре «{title}», пишет, что не получил подарок. Проверь, пожалуйста, и напиши ему через бота.',
+    giftMissingAdmin: '❗ {name} в игре «{title}» не получил(а) подарок. Если вопрос не решится, можно в приложении сообщить, кто ему(ей) дарит.',
+    revealed: '🎁 Организатор сообщил, кто тебе дарит в игре «{title}»: <b>{name}</b>\nTelegram: {tg}',
+    revealedSanta: 'Организатор сообщил тому, кому ты даришь в игре «{title}», что подарок от тебя.',
     removed: 'Организатор убрал тебя из игры «{title}».',
     help: 'Команды:\n/start — открыть приложение\n/lang — сменить язык\n/myid — узнать свой Telegram ID\n/cancel — отменить ввод'
   },
@@ -93,21 +93,21 @@ var TEXTS = {
     myId: 'Your Telegram ID: <code>{id}</code>',
     chooseLang: 'Выбери язык / Choose your language',
     langSet: 'Language: English.',
-    hint: 'Everything important is in the app. To send your giftee or your Santa a photo, press "Reply" under a message or choose it in the app.',
+    hint: 'Everything important is in the app. To send a photo to the person you give to, or to the person giving to you, press «Reply» under a message or choose it in the app.',
     notConfigured: "The app isn't set up yet: the organizer hasn't set MINIAPP_URL.",
     newPlayer: '👤 {name} joined "{title}". Total: {count}.',
-    lateJoin: '⚠️ {name} joined "{title}" after the draw. Run the draw again so they get a giftee.',
+    lateJoin: '⚠️ {name} joined «{title}» after the draw. Run the draw again so they can give and get a gift too.',
     playerLeft: '👋 {name} left "{title}".',
     afterDrawChange: '⚠️ The players in "{title}" changed after the draw. Run the draw again in the app.',
     drawPrefix: '🎁 The draw for "{title}" is done! Keep it secret.\n\n',
-    redrawPrefix: '🔄 The organizer reshuffled the pairs in "{title}". Your previous giftee no longer applies.\n\n',
-    target: "You are the Secret Santa for: <b>{name}</b>\nTelegram: {tg}\n\n<b>Gift ideas:</b> {wish}\n<b>Please don't give:</b> {nogift}\n\n<b>Budget:</b> {budget}\n<b>When:</b> {date}\n<b>Where:</b> {place}",
-    wishUpdated: '✏️ Your giftee in "{title}" updated their profile.\n\n',
-    fromSanta: '✉️ Message from your Secret Santa ("{title}"):',
-    fromRecipient: '✉️ Message from your giftee {name} ("{title}"):',
+    redrawPrefix: '🔄 The organizer reshuffled the pairs in «{title}». Your previous pair no longer applies, here is the new one.\n\n',
+    target: "You are giving a gift to: <b>{name}</b>\nTelegram: {tg}\n\n<b>Gift ideas:</b> {wish}\n<b>Please don't give:</b> {nogift}\n\n<b>Budget:</b> {budget}\n<b>When:</b> {date}\n<b>Where:</b> {place}",
+    wishUpdated: '✏️ The person you give to in «{title}» updated their profile.\n\n',
+    fromSanta: '✉️ Message from the person giving to you («{title}»):',
+    fromRecipient: '✉️ Message from the person you give to: {name} («{title}»):',
     replyBtn: '↩️ Reply',
-    askToRecipient: "Write a message or send a photo for your giftee, I'll pass it on anonymously. Cancel: /cancel",
-    askToSanta: 'Write a message or send a photo for your Santa. Cancel: /cancel',
+    askToRecipient: "Write a message or send a photo for the person you give to, I'll pass it on anonymously. Cancel: /cancel",
+    askToSanta: 'Write a message or send a photo for the person giving to you. Cancel: /cancel',
     relayed: '✅ Sent.',
     moreBtn: '✍️ Write more',
     relayFailed: "Couldn't deliver it: the person may have stopped the bot.",
@@ -116,11 +116,11 @@ var TEXTS = {
     cancelBtn: 'Cancel',
     noPair: "There's no pair for this game right now. The organizer may be reshuffling.",
     broadcast: '📣 Message from the organizer ("{title}"):\n\n{text}',
-    giftReceived: '🎉 Your giftee in "{title}" marked the gift as received. Thank you, Santa!',
-    giftMissingSanta: '❗ Your giftee in "{title}" says they did not get a gift. Please check and message them through the bot.',
-    giftMissingAdmin: '❗ {name} in "{title}" did not get a gift. If it is not sorted out, you can reveal their Santa in the app.',
-    revealed: '🎅 The organizer revealed your Santa in "{title}": <b>{name}</b>\nTelegram: {tg}',
-    revealedSanta: 'The organizer told your giftee in "{title}" that you are their Santa.',
+    giftReceived: '🎉 The person you give to in «{title}» marked the gift as received. Thank you!',
+    giftMissingSanta: '❗ The person you give to in «{title}» says they did not get a gift. Please check and message them through the bot.',
+    giftMissingAdmin: '❗ {name} in «{title}» did not get a gift. If it is not sorted out, you can tell them in the app who is giving to them.',
+    revealed: '🎁 The organizer told you who is giving to you in «{title}»: <b>{name}</b>\nTelegram: {tg}',
+    revealedSanta: 'The organizer told the person you give to in «{title}» that the gift is from you.',
     removed: 'The organizer removed you from "{title}".',
     help: 'Commands:\n/start — open the app\n/lang — change language\n/myid — show your Telegram ID\n/cancel — cancel input'
   }
@@ -558,7 +558,8 @@ var API = {
     var admin = isAdmin_(user.id);
     var mine = {};
     getPlayersAll_().forEach(function (p) { if (p.id === String(user.id)) mine[p.game] = true; });
-    var games = getGames_().filter(function (g) { return admin || mine[g.code]; })
+    var invited = keepInvite_(u, {}).inv;
+    var games = getGames_().filter(function (g) { return admin || mine[g.code] || invited.indexOf(g.code) >= 0; })
       .map(function (g) { return gameSummary_(g, user.id); });
     return { me: { id: String(user.id), name: tgName_(user), lang: u.lang, isAdmin: admin },
              games: games, defaults: defaults_(), rates: rates_(), now: Date.now(), tz: TZ_OFFSET };
@@ -746,6 +747,10 @@ var API = {
     if (!p) fail_('noplayer');
     savePlayersAll_(getPlayersAll_().filter(function (x) { return !(x.game === g.code && x.id === String(b.id)); }));
     saveExclusionsOf_(g.code, exclusionsOf_(g.code).filter(function (e) { return e.a !== p.id && e.b !== p.id; }));
+    var ru = getUser_(p.id);
+    ru.data = keepInvite_(ru, ru.data);
+    ru.data.inv = ru.data.inv.filter(function (x) { return x !== g.code; });
+    saveUser_(ru);
     if (!isAdmin_(p.id)) send_(p.id, t_(langOf_(p.id), 'removed', { title: esc_(g.title) }));
     return { ok: true, redrawNeeded: pairsOf_(g.code).length > 0 };
   },
@@ -929,7 +934,7 @@ function notifySantaOfUpdate_(g, uid) {
 function startWrite_(uid, code, to) {
   var u = getUser_(uid);
   u.state = 'write';
-  u.data = { code: code, to: to };
+  u.data = keepInvite_(u, { code: code, to: to });
   saveUser_(u);
   var lang = u.lang || 'ru';
   send_(uid, t_(lang, to === 'santa' ? 'askToSanta' : 'askToRecipient'),
@@ -978,6 +983,11 @@ function start_(uid, lang, arg) {
   if (code) {
     var g = findGame_(code);
     if (!g) return send_(uid, t_(lang, 'noGame'), appButton_(lang));
+    var u = getUser_(uid);
+    u.data = keepInvite_(u, {});
+    if (u.data.inv.indexOf(g.code) < 0) u.data.inv.push(g.code);
+    u.state = '';
+    saveUser_(u);
     var btn = appButton_(lang, g.code);
     return send_(uid, t_(lang, 'helloGame', { title: esc_(g.title), date: formatDate_(g.date),
                                              place: esc_(g.place), budget: formatBudget_(g.budget) }) +
@@ -987,7 +997,10 @@ function start_(uid, lang, arg) {
   send_(uid, t_(lang, 'hello') + (b ? '' : '\n\n' + t_(lang, 'notConfigured')), b);
 }
 
-function clearState_(u) { u.state = ''; u.data = {}; saveUser_(u); }
+function clearState_(u) { u.state = ''; u.data = keepInvite_(u, {}); saveUser_(u); }
+
+/** Коды игр, куда человека позвали ссылкой (inv), не теряются при смене шага диалога. */
+function keepInvite_(u, data) { data.inv = (u.data && u.data.inv) || []; return data; }
 
 function langButtons_() {
   return [[{ text: 'Русский', callback_data: 'lang:ru' }, { text: 'English', callback_data: 'lang:en' }]];

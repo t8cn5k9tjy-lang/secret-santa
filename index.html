@@ -94,29 +94,29 @@ var EVENT_TZ = '+07:00';
 
 var I18N = {
   ru: {
-    appTitle: 'Тайный Санта', myGames: 'Мои игры', noGames: 'Пока нет игр. Попроси ссылку у организатора или введи код.',
-    joinByCode: 'Вступить по коду', code: 'Код игры', open: 'Открыть', newGame: 'Новая игра', create: 'Создать игру',
+    appTitle: 'Тайный Санта', myGames: 'Мои игры', noGames: 'Пока нет игр. Попроси у организатора ссылку и открой её.',
+    code: 'Код игры', newGame: 'Новая игра', create: 'Создать игру',
     title: 'Название', date: 'Дата и время вручения (время Вьетнама)', place: 'Место', budget: 'Бюджет, донги', description: 'Описание',
     save: 'Сохранить', saved: 'Сохранено', back: 'Назад', players: 'Участники', playersN: 'чел.',
     statusOpen: 'Идёт регистрация', statusDrawn: 'Пары распределены', organizer: 'Организатор', participant: 'Участник', guest: 'Не участвуешь',
     until: 'До вручения', started: 'Время вручения наступило', days: 'дн.',
     about: 'Об игре', when: 'Когда', where: 'Где', budgetL: 'Бюджет',
-    joinTitle: 'Участвовать', nameInGame: 'Имя в игре (так тебя увидит Санта)', wish: 'Что подарить', nogift: 'Что не дарить',
+    joinTitle: 'Участвовать', nameInGame: 'Имя в игре (его увидит тот, кто тебе дарит)', wish: 'Что подарить', nogift: 'Что не дарить',
     join: 'Вступить в игру', joined: 'Ты в игре!', myProfile: 'Моя анкета',
     invite: 'Пригласить', copy: 'Копировать ссылку', copied: 'Ссылка скопирована', share: 'Отправить друзьям',
     shareText: 'Играем в Тайного Санту! Заходи по ссылке:', noInvite: 'Ссылка появится, когда организатор запустит setup().',
     myRecipient: 'Ты даришь подарок', telegram: 'Telegram', noUsername: 'Ссылка на профиль в сообщении от бота',
-    chatRecipient: 'Анонимный чат с подопечным', chatSanta: 'Чат с твоим Сантой', noMsgs: 'Сообщений пока нет.',
+    chatRecipient: 'Анонимный чат с тем, кому ты даришь', chatSanta: 'Чат с тем, кто тебе дарит', noMsgs: 'Сообщений пока нет.',
     writePh: 'Сообщение…', send: 'Отправить', photo: 'Отправить фото', photoSent: 'Открой чат с ботом и пришли фото, бот передаст его анонимно.',
     giftTitle: 'Подарок', gotIt: 'Я получил(а) подарок', notGot: 'Подарок не получен', gotDone: 'Отмечено: подарок получен. Спасибо!',
-    notGotDone: 'Мы сообщили Санте и организатору.', notGotConfirm: 'Сообщить, что подарок не получен?',
-    santaRevealed: 'Твой Санта', admin: 'Управление игрой', drawBtn: 'Провести жеребьёвку', redrawBtn: 'Перемешать пары заново',
-    drawConfirm: 'Провести жеребьёвку? Всем придёт сообщение с подопечным.', redrawConfirm: 'Перемешать пары? У всех сменятся подопечные.',
+    notGotDone: 'Мы сообщили тому, кто тебе дарит, и организатору.', notGotConfirm: 'Сообщить, что подарок не получен?',
+    santaRevealed: 'Тебе дарит', admin: 'Управление игрой', drawBtn: 'Провести жеребьёвку', redrawBtn: 'Перемешать пары заново',
+    drawConfirm: 'Провести жеребьёвку? Каждому придёт сообщение, кому он дарит.', redrawConfirm: 'Перемешать пары? Каждому придёт новое сообщение, кому он дарит.',
     drawDone: 'Готово! Пар: {n}.', drawFailed: 'Не доставлено: {list}. Им нужно открыть бота и нажать «Старт».',
     stale: 'Состав изменился после жеребьёвки. Перемешай пары заново.',
     editGame: 'Настройки игры', broadcast: 'Сообщение всем', broadcastPh: 'Текст для всех участников',
     broadcastDone: 'Отправлено: {n}.', edit: 'Изм.', change: 'Изменить', remove: 'Убрать', removeConfirm: 'Убрать участника {name}?',
-    reveal: 'Раскрыть Санту', revealConfirm: 'Сказать {name}, кто его(её) Санта?', revealed: 'Санта раскрыт', wantsReveal: 'нет подарка',
+    reveal: 'Сказать, кто дарит', revealConfirm: 'Сказать {name}, кто ему(ей) дарит?', revealed: 'знает, кто дарит', wantsReveal: 'нет подарка',
     exclusions: 'Исключения пар', exclOn: 'Учитывать исключения', exclHint: 'Эти двое не будут дарить друг другу.',
     addPair: 'Добавить пару', exclNone: 'Исключений нет.', exclBad: 'С такими исключениями пары не складываются.',
     editPlayer: 'Анкета участника', cancel: 'Отмена', minPlayers: 'Нужно минимум 3 участника.',
@@ -125,34 +125,34 @@ var I18N = {
            few: 'Нужно минимум 3 участника.', impossible: 'С такими исключениями пары не складываются. Убери часть исключений.',
            nopair: 'Пары ещё нет.', empty: 'Пустое сообщение.', early: 'Это можно отметить после времени вручения.',
            undelivered: 'Не получилось доставить: человек, возможно, остановил бота.', title: 'Напиши название.',
-           date: 'Неверная дата.', budget: 'Неверный бюджет.', notrequested: 'Участник не просил раскрыть Санту.',
+           date: 'Неверная дата.', budget: 'Неверный бюджет.', notrequested: 'Участник не просил сказать, кто ему дарит.',
            network: 'Нет связи с сервером. Попробуй ещё раз.', config: 'Приложение не настроено: нет адреса сервера.',
            notg: 'Открой это приложение из Telegram.', server: 'Ошибка сервера.', other: 'Что-то пошло не так.' }
   },
   en: {
-    appTitle: 'Secret Santa', myGames: 'My games', noGames: 'No games yet. Ask the organizer for a link or enter a code.',
-    joinByCode: 'Join by code', code: 'Game code', open: 'Open', newGame: 'New game', create: 'Create game',
+    appTitle: 'Secret Santa', myGames: 'My games', noGames: 'No games yet. Ask the organizer for a link and open it.',
+    code: 'Game code', newGame: 'New game', create: 'Create game',
     title: 'Title', date: 'Gift exchange date and time (Vietnam time)', place: 'Place', budget: 'Budget, dong', description: 'Description',
     save: 'Save', saved: 'Saved', back: 'Back', players: 'Players', playersN: 'people',
     statusOpen: 'Registration open', statusDrawn: 'Pairs assigned', organizer: 'Organizer', participant: 'Player', guest: 'Not playing',
     until: 'Until the exchange', started: 'Gift time has come', days: 'd',
     about: 'About', when: 'When', where: 'Where', budgetL: 'Budget',
-    joinTitle: 'Take part', nameInGame: 'Name in the game (your Santa sees it)', wish: 'Gift ideas', nogift: "Please don't give",
+    joinTitle: 'Take part', nameInGame: 'Name in the game (the person giving to you sees it)', wish: 'Gift ideas', nogift: "Please don't give",
     join: 'Join the game', joined: "You're in!", myProfile: 'My profile',
     invite: 'Invite', copy: 'Copy link', copied: 'Link copied', share: 'Send to friends',
     shareText: "We're playing Secret Santa! Join here:", noInvite: 'The link appears after the organizer runs setup().',
     myRecipient: "You're giving a gift to", telegram: 'Telegram', noUsername: 'The profile link is in the bot message',
-    chatRecipient: 'Anonymous chat with your giftee', chatSanta: 'Chat with your Santa', noMsgs: 'No messages yet.',
+    chatRecipient: 'Anonymous chat with the person you give to', chatSanta: 'Chat with the person giving to you', noMsgs: 'No messages yet.',
     writePh: 'Message…', send: 'Send', photo: 'Send a photo', photoSent: 'Open the chat with the bot and send a photo; it will be passed on anonymously.',
     giftTitle: 'Gift', gotIt: 'I got my gift', notGot: "I didn't get a gift", gotDone: 'Marked as received. Thank you!',
-    notGotDone: 'We told your Santa and the organizer.', notGotConfirm: 'Report that you did not get a gift?',
-    santaRevealed: 'Your Santa', admin: 'Game admin', drawBtn: 'Run the draw', redrawBtn: 'Reshuffle pairs',
-    drawConfirm: 'Run the draw? Everyone gets a message with their giftee.', redrawConfirm: 'Reshuffle? Everyone gets a new giftee.',
+    notGotDone: 'We told the organizer and the person giving to you.', notGotConfirm: 'Report that you did not get a gift?',
+    santaRevealed: 'Giving to you', admin: 'Game admin', drawBtn: 'Run the draw', redrawBtn: 'Reshuffle pairs',
+    drawConfirm: 'Run the draw? Everyone gets a message with the person they give to.', redrawConfirm: 'Reshuffle? Everyone gets a new message with the person they give to.',
     drawDone: 'Done! Pairs: {n}.', drawFailed: 'Not delivered: {list}. They need to open the bot and press Start.',
     stale: 'Players changed after the draw. Reshuffle the pairs.',
     editGame: 'Game settings', broadcast: 'Message everyone', broadcastPh: 'Text for all players',
     broadcastDone: 'Sent: {n}.', edit: 'Edit', change: 'Edit', remove: 'Remove', removeConfirm: 'Remove {name}?',
-    reveal: 'Reveal Santa', revealConfirm: 'Tell {name} who their Santa is?', revealed: 'Santa revealed', wantsReveal: 'no gift',
+    reveal: 'Say who gives', revealConfirm: 'Tell {name} who is giving to them?', revealed: 'knows who gives', wantsReveal: 'no gift',
     exclusions: 'Pair exclusions', exclOn: 'Use exclusions', exclHint: "These two won't give to each other.",
     addPair: 'Add pair', exclNone: 'No exclusions.', exclBad: "Pairs can't be made with these exclusions.",
     editPlayer: 'Player profile', cancel: 'Cancel', minPlayers: 'At least 3 players are needed.',
@@ -161,7 +161,7 @@ var I18N = {
            few: 'At least 3 players are needed.', impossible: "Pairs can't be made with these exclusions. Remove some.",
            nopair: 'No pair yet.', empty: 'Empty message.', early: 'You can mark this after the exchange time.',
            undelivered: "Couldn't deliver: the person may have stopped the bot.", title: 'Enter a title.',
-           date: 'Invalid date.', budget: 'Invalid budget.', notrequested: "This player didn't ask to reveal their Santa.",
+           date: 'Invalid date.', budget: 'Invalid budget.', notrequested: "This player didn't ask who is giving to them.",
            network: 'No connection to the server. Try again.', config: "The app isn't set up: no server address.",
            notg: 'Open this app from Telegram.', server: 'Server error.', other: 'Something went wrong.' }
   }
@@ -276,9 +276,6 @@ function homeScreen() {
         h('span', { class: 'badge', text: (g.status === 'drawn' ? T('statusDrawn') : T('statusOpen')) + ', ' + g.count + ' ' + T('playersN') }))));
   });
   wrap.appendChild(list);
-
-  var codeBtn = h('button', { text: T('open'), onclick: function () { var c = val('joinCode').replace(/\s/g, ''); if (c) busy(codeBtn, openGame(c)); } });
-  wrap.appendChild(h('div', { class: 'card' }, h('h2', { text: T('joinByCode') }), inp('joinCode', ''), codeBtn));
 
   if (state.me && state.me.isAdmin) {
     var d = state.defaults || {};
@@ -575,11 +572,12 @@ function exclusionsCard() {
 }
 
 // ---- start ----
-function loadInit() {
+/** first: при запуске не показываем список, если сейчас откроется сама игра. */
+function loadInit(first) {
   return api('init').then(function (d) {
     state.me = d.me; state.games = d.games; state.defaults = d.defaults; state.rates = d.rates;
     if (!state.langChosen) { state.lang = d.me.lang || state.lang; state.langChosen = true; }
-    render();
+    if (!first || !(startCode() || state.games.length === 1)) render();
     return d;
   });
 }
@@ -605,8 +603,9 @@ function showError(code) {
       state.lang = tg.initDataUnsafe.user.language_code.indexOf('ru') === 0 ? 'ru' : 'en';
     if (tg.BackButton) tg.BackButton.onClick(goHome);
   }
-  loadInit().then(function () {
-    var c = startCode();
+  loadInit(true).then(function () {
+    // Одна игра: сразу открываем её, список нужен только когда игр несколько.
+    var c = startCode() || (state.games.length === 1 ? state.games[0].code : '');
     if (c) return openGame(c);
   }).catch(function (e) { showError(typeof e === 'string' ? e : 'other'); });
 })();
