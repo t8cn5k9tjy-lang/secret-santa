@@ -568,6 +568,7 @@ var API = {
   setLang: function (user, b) {
     var u = getUser_(user.id);
     u.lang = b.lang === 'en' ? 'en' : 'ru';
+    u.data.langSet = 1;
     saveUser_(u);
     return { lang: u.lang };
   },
@@ -980,14 +981,16 @@ function handleUpdate_(update) {
 
 function start_(uid, lang, arg) {
   var code = String(arg || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var g = code ? findGame_(code) : null;
+  var u = getUser_(uid);
+  u.state = '';
+  u.data = keepInvite_(u, {});
+  if (g && u.data.inv.indexOf(g.code) < 0) u.data.inv.push(g.code);
+  saveUser_(u);
+  // Первый запуск: сначала язык, приветствие придёт после выбора.
+  if (!u.data.langSet) return send_(uid, t_(lang, 'chooseLang'), langButtons_(':' + code.slice(0, 20)));
   if (code) {
-    var g = findGame_(code);
     if (!g) return send_(uid, t_(lang, 'noGame'), appButton_(lang));
-    var u = getUser_(uid);
-    u.data = keepInvite_(u, {});
-    if (u.data.inv.indexOf(g.code) < 0) u.data.inv.push(g.code);
-    u.state = '';
-    saveUser_(u);
     var btn = appButton_(lang, g.code);
     return send_(uid, t_(lang, 'helloGame', { title: esc_(g.title), date: formatDate_(g.date),
                                              place: esc_(g.place), budget: formatBudget_(g.budget) }) +
@@ -1000,10 +1003,16 @@ function start_(uid, lang, arg) {
 function clearState_(u) { u.state = ''; u.data = keepInvite_(u, {}); saveUser_(u); }
 
 /** Коды игр, куда человека позвали ссылкой (inv), не теряются при смене шага диалога. */
-function keepInvite_(u, data) { data.inv = (u.data && u.data.inv) || []; return data; }
+function keepInvite_(u, data) {
+  data.inv = (u.data && u.data.inv) || [];
+  if (u.data && u.data.langSet) data.langSet = 1; // язык человек выбрал сам
+  return data;
+}
 
-function langButtons_() {
-  return [[{ text: 'Русский', callback_data: 'lang:ru' }, { text: 'English', callback_data: 'lang:en' }]];
+/** after: ':КОД' или ':' — после выбора языка показать приветствие; пусто — только сменить язык. */
+function langButtons_(after) {
+  after = after || '';
+  return [[{ text: '🇷🇺 Русский', callback_data: 'lang:ru' + after }, { text: '🇬🇧 English', callback_data: 'lang:en' + after }]];
 }
 
 /** Обновить username и имя в Telegram во всех играх, если человек их поменял. */
@@ -1024,8 +1033,11 @@ function handleCallback_(cq) {
   var u = getUser_(uid);
   var lang = u.lang || 'ru';
   if (data.indexOf('lang:') === 0) {
-    u.lang = data.slice(5) === 'en' ? 'en' : 'ru';
+    var part = data.split(':');
+    u.lang = part[1] === 'en' ? 'en' : 'ru';
+    u.data.langSet = 1;
     saveUser_(u);
+    if (part.length > 2) return start_(uid, u.lang, part[2]);
     return send_(uid, t_(u.lang, 'langSet'), appButton_(u.lang));
   }
   if (data === 'cancel') { clearState_(u); return send_(uid, t_(lang, 'cancelled')); }
