@@ -281,8 +281,15 @@ function readRows_(def) {
     .filter(function (r) { return String(r[0]) !== ''; });
 }
 
+/** Новый лист вмещает 1000 строк: добавить место, если его не хватает. */
+function ensureRows_(s, need) {
+  var max = s.getMaxRows();
+  if (need > max) s.insertRowsAfter(max, need - max + 500);
+}
+
 function writeRows_(def, rows) {
   var s = sheet_(def);
+  ensureRows_(s, rows.length + 1);
   var last = s.getLastRow();
   if (last >= 2) s.getRange(2, 1, last - 1, def.head.length).clearContent();
   if (rows.length) s.getRange(2, 1, rows.length, def.head.length).setValues(rows);
@@ -290,6 +297,7 @@ function writeRows_(def, rows) {
 
 function appendRow_(def, row) {
   var s = sheet_(def);
+  ensureRows_(s, s.getLastRow() + 1);
   s.getRange(s.getLastRow() + 1, 1, 1, def.head.length).setValues([row]);
 }
 
@@ -522,7 +530,7 @@ function fail_(code) { throw new ApiError(code); }
 function handleApi_(body) {
   var user = verifyInitData_(body.initData, prop_('BOT_TOKEN'));
   if (!user) return { ok: false, error: 'auth' };
-  var fn = API[body.action];
+  var fn = Object.prototype.hasOwnProperty.call(API, body.action) ? API[body.action] : null;
   if (!fn) return { ok: false, error: 'action' };
   try {
     return { ok: true, data: fn(user, body) };
@@ -592,7 +600,7 @@ var API = {
     res.description = g.description;
     res.eventPassed = Date.now() >= eventTime_(g.date);
     res.isAdmin = admin;
-    res.invite = inviteLink_(g.code);
+    res.invite = admin ? inviteLink_(g.code) : ''; // ссылку видит только организатор
     res.players = ps.map(function (p) { return { id: p.id, name: p.name }; });
     res.me = me ? { name: me.name, wish: me.wish, nogift: me.nogift, received: me.received, wantsReveal: me.wantsReveal } : null;
     if (!me && !admin) return res;
@@ -867,11 +875,16 @@ function msgView_(m, uid) {
 function relayTarget_(code, uid, to) {
   uid = String(uid);
   var pairs = pairsOf_(code);
+  var target = null;
   for (var i = 0; i < pairs.length; i++) {
-    if (to === 'recipient' && pairs[i].santa === uid) return pairs[i].recipient;
-    if (to === 'santa' && pairs[i].recipient === uid) return pairs[i].santa;
+    if (to === 'recipient' && pairs[i].santa === uid) target = pairs[i].recipient;
+    if (to === 'santa' && pairs[i].recipient === uid) target = pairs[i].santa;
   }
-  return null;
+  if (!target) return null;
+  // Если кого-то из двоих убрали из игры, переписка закрыта до новой жеребьёвки.
+  var ids = {};
+  playersOf_(code).forEach(function (p) { ids[p.id] = true; });
+  return ids[uid] && ids[target] ? target : null;
 }
 
 /**
@@ -892,7 +905,8 @@ function deliver_(g, fromId, toId, role, msg) {
   var buttons = [[{ text: t_(lang, 'replyBtn'), callback_data: 'w:' + g.code + ':' + (replyTo === 'santa' ? 's' : 'r') }]];
   var ok;
   if (msg.type === 'photo') {
-    var cap = header + (msg.caption ? '\n\n' + esc_(clip_(msg.caption, 900)) : '');
+    var room = 1000 - header.replace(/<[^>]+>/g, '').replace(/&\w+;/g, '&').length; // лимит подписи Telegram: 1024
+    var cap = header + (msg.caption ? '\n\n' + esc_(clip_(msg.caption, room)) : '');
     ok = tg_('sendPhoto', { chat_id: toId, photo: msg.fileId, caption: cap, parse_mode: 'HTML',
                             reply_markup: { inline_keyboard: buttons } }).ok === true;
   } else {
