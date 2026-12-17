@@ -751,6 +751,7 @@ var API = {
     var ru = getUser_(p.id);
     ru.data = keepInvite_(ru, ru.data);
     ru.data.inv = ru.data.inv.filter(function (x) { return x !== g.code; });
+    ru.data.hi = ru.data.hi.filter(function (x) { return x !== g.code; });
     saveUser_(ru);
     if (!isAdmin_(p.id)) send_(p.id, t_(langOf_(p.id), 'removed', { title: esc_(g.title) }));
     return { ok: true, redrawNeeded: pairsOf_(g.code).length > 0 };
@@ -991,10 +992,13 @@ function start_(uid, lang, arg) {
   if (!u.data.langSet) return send_(uid, t_(lang, 'chooseLang'), langButtons_(':' + code.slice(0, 20)));
   if (code) {
     if (!g) return send_(uid, t_(lang, 'noGame'), appButton_(lang));
+    if (u.data.hi.indexOf(g.code) >= 0) return; // повторное открытие ссылки: приглашение уже есть в чате
     var btn = appButton_(lang, g.code);
-    return send_(uid, t_(lang, 'helloGame', { title: esc_(g.title), date: formatDate_(g.date),
+    var ok = send_(uid, t_(lang, 'helloGame', { title: esc_(g.title), date: formatDate_(g.date),
                                              place: esc_(g.place), budget: formatBudget_(g.budget) }) +
                       (btn ? '' : '\n\n' + t_(lang, 'notConfigured')), btn);
+    if (ok) { u.data.hi.push(g.code); saveUser_(u); }
+    return;
   }
   var b = appButton_(lang);
   send_(uid, t_(lang, 'hello') + (b ? '' : '\n\n' + t_(lang, 'notConfigured')), b);
@@ -1005,6 +1009,7 @@ function clearState_(u) { u.state = ''; u.data = keepInvite_(u, {}); saveUser_(u
 /** Коды игр, куда человека позвали ссылкой (inv), не теряются при смене шага диалога. */
 function keepInvite_(u, data) {
   data.inv = (u.data && u.data.inv) || [];
+  data.hi = (u.data && u.data.hi) || []; // игры, приглашение в которые уже приходило
   if (u.data && u.data.langSet) data.langSet = 1; // язык человек выбрал сам
   return data;
 }
